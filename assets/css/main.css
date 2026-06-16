@@ -1,0 +1,490 @@
+/*
+  main.css — Ultra-premium, futuristic design system
+  - Single-file production-ready CSS (mobile-first)
+  - CSS variables, fluid type, spacing scale, color system
+  - Dark / Light themes, glassmorphism, motion, accessibility
+  - Components: navbar, sidebar, cards, tables, forms, modals
+  - Admin dashboard + landing page building blocks
+  - Utilities + responsive breakpoints
+
+  Guidelines:
+  - Keep variables at the top for easy theming
+  - Use clamp() for fluid typography
+  - Prefer transform/opacity for GPU-accelerated animation
+*/
+
+/* ==================== Core Tokens / Design System ==================== */
+:root{
+  /* Color tokens (semantic) */
+  --bg: #0b0d0f; /* dark default base */
+  --surface: #0f1315; /* elevated surfaces */
+  --muted: #98a0a6;
+  --text: #e6eef3;
+  --primary: #4ea1ff; /* neon azure */
+  --primary-2: #6fc0ff;
+  --accent: #9b7bff; /* soft violet accent */
+  --success: #4ad38a;
+  --danger: #ff6b6b;
+  --glass: rgba(255,255,255,0.04);
+  --glass-2: rgba(255,255,255,0.02);
+
+  /* Neutral scale (for light theme swap) */
+  --n-100: #0b0d0f; --n-90:#0f1315; --n-80:#171a1e; --n-60:#1f2428;
+
+  /* Shadows & elevation */
+  --shadow-1: 0 4px 12px rgba(6,10,15,0.45);
+  --shadow-2: 0 10px 30px rgba(6,10,15,0.5);
+  --glow: 0 8px 30px rgba(78,161,255,0.14);
+
+  /* Radii */
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:18px;
+
+  /* Spacing scale (8px base) */
+  --space-1: 4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:28px; --space-7:36px; --space-8:48px;
+
+  /* Type scale (fluid) */
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --text-xs: clamp(12px, 1.6vw, 13px);
+  --text-sm: clamp(13px, 1.8vw, 14px);
+  --text-md: clamp(15px, 2.2vw, 16px);
+  --text-lg: clamp(18px, 2.8vw, 20px);
+  --text-xl: clamp(22px, 3.2vw, 28px);
+
+  /* Motion */
+  --dur-fast: 140ms; --dur-medium: 260ms; --dur-slow: 420ms;
+  --easing: cubic-bezier(.2,.9,.3,1);
+
+  /* Breakpoints */
+  --bp-sm: 520px; --bp-md: 840px; --bp-lg: 1100px; --bp-xl: 1400px;
+
+  /* Accessibility focus ring */
+  --focus-ring: 0 0 0 4px rgba(78,161,255,0.14);
+}
+
+/* Light theme overrides */
+:root[data-theme="light"]{
+  --bg: #f7f9fb; --surface:#ffffff; --text:#0b1220; --muted:#556; --glass: rgba(12,18,28,0.03);
+  --shadow-1: 0 6px 18px rgba(15,23,30,0.06); --glow: 0 8px 28px rgba(111,192,255,0.08);
+}
+
+/* Global reset + performance hints */
+*{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;line-height:1.45;font-size:16px;}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Container utilities */
+.container{max-width:1200px;margin:0 auto;padding:0 var(--space-4)}
+
+/* ==================== Utility Classes ==================== */
+/* Spacing */
+.u-mb-1{margin-bottom:var(--space-1)} .u-mb-2{margin-bottom:var(--space-2)} .u-mb-3{margin-bottom:var(--space-3)}
+.u-mb-4{margin-bottom:var(--space-4)} .u-mb-5{margin-bottom:var(--space-5)}
+.u-p-3{padding:var(--space-3)} .u-p-4{padding:var(--space-4)}
+
+/* Layout helpers */
+.row{display:flex;gap:var(--space-4);align-items:center}
+.stack{display:flex;flex-direction:column;gap:var(--space-3)}
+.grow{flex:1}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Typography */
+.h1{font-size:var(--text-xl);font-weight:700;letter-spacing:-0.6px}
+.h2{font-size:var(--text-lg);font-weight:700}
+.h3{font-size:var(--text-md);font-weight:600}
+.muted{color:var(--muted)}
+
+/* Accessibility focus */
+:[tabindex],button,select,input,textarea{outline:none}
+button:focus, a:focus, [tabindex]:focus{box-shadow:var(--focus-ring);border-radius:8px}
+
+/* ==================== Core Components ==================== */
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:.6rem 1rem;border-radius:12px;border:none;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:var(--surface);font-weight:700;cursor:pointer;box-shadow:var(--glow);transition:transform var(--dur-fast) var(--easing),opacity var(--dur-fast) var(--easing)}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(-1px);opacity:.98}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);box-shadow:none}
+.btn.danger{background:linear-gradient(90deg,var(--danger),#ff8787);color:#fff}
+.btn.block{display:block;width:100%}
+
+/* Icon button */
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--glass);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.02);cursor:pointer;transition:transform var(--dur-fast) var(--easing)}
+.icon-btn:hover{transform:translateY(-4px)}
+
+/* Cards */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--r-sm);padding:var(--space-4);box-shadow:var(--shadow-1);border:1px solid rgba(255,255,255,0.03);transition:transform var(--dur-fast) var(--easing),box-shadow var(--dur-fast)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+.card.title{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+
+/* Glass surface */
+.glass{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.04);border-radius:12px}
+
+/* Navbar */
+.site-header{position:sticky;top:0;z-index:80;padding:12px 0;background:linear-gradient(180deg, rgba(0,0,0,0.2), transparent);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+.site-header .nav{display:flex;align-items:center;gap:var(--space-4)}
+.brand{font-weight:800;font-size:18px;letter-spacing:-0.4px}
+.nav-links{display:flex;gap:12px;align-items:center}
+
+/* Sidebar (admin) */
+.admin-wrap{display:grid;grid-template-columns:260px 1fr;gap:var(--space-5);align-items:start}
+.admin-side{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:var(--space-4);border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.admin-side a{display:block;padding:10px;border-radius:8px;color:var(--muted);text-decoration:none}
+.admin-side a.active{background:linear-gradient(90deg, rgba(78,161,255,0.08), rgba(155,123,255,0.04));color:var(--primary);font-weight:700}
+
+/* Sidebar collapse */
+.admin-side.collapsed{width:80px;overflow:hidden}
+
+/* Dashboard widgets */
+.widget{padding:var(--space-4);border-radius:12px;background:linear-gradient(180deg, rgba(12,18,28,0.06), rgba(12,18,28,0.02));border:1px solid rgba(255,255,255,0.02)}
+.widget .metric{font-size:var(--text-xl);font-weight:800;color:var(--primary)}
+.widget .label{font-size:var(--text-sm);color:var(--muted)}
+
+/* Tables */
+.t{width:100%;border-collapse:collapse;background:transparent}
+.t th, .t td{padding:.9rem 1rem;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03)}
+.t th{font-weight:600;color:var(--muted);font-size:var(--text-sm);background:transparent}
+.t tr:hover td{background:linear-gradient(90deg, rgba(78,161,255,0.02), transparent)}
+.t .actions{display:flex;gap:8px}
+
+/* Forms */
+.form{background:transparent;padding:var(--space-4);border-radius:12px}
+.form label{display:block;margin-bottom:6px;font-weight:600}
+.input, textarea, select{width:100%;padding:.65rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);color:var(--text);transition:box-shadow var(--dur-fast),transform var(--dur-fast)}
+.input:focus, textarea:focus, select:focus{box-shadow:var(--focus-ring);border-color:var(--primary)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+
+/* Form helpers */
+.help{font-size:12px;color:var(--muted)}
+.error{color:var(--danger);font-size:13px}
+
+/* Modals */
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,6,8,0.6);display:flex;align-items:center;justify-content:center;z-index:999}
+.modal{width:min(860px,95%);background:var(--surface);padding:var(--space-5);border-radius:16px;box-shadow:var(--shadow-2);border:1px solid rgba(255,255,255,0.04)}
+.modal .modal-head{display:flex;align-items:center;justify-content:space-between}
+
+/* Notifications / toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#fff;box-shadow:var(--shadow-2);z-index:1000}
+
+/* Charts container */
+.chart-card{padding:var(--space-4);border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+.chart-card .chart-placeholder{height:320px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+/* Auth pages */
+.auth-wrap{max-width:540px;margin:40px auto;padding:var(--space-5);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+
+/* Empty states */
+.empty{padding:var(--space-6);border-radius:12px;text-align:center;color:var(--muted)}
+.empty .kicker{font-size:var(--text-sm);color:var(--muted)}
+.empty h3{font-size:var(--text-lg);margin-top:8px}
+
+/* Skeleton loaders */
+.skeleton{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04), rgba(255,255,255,0.02));background-size:200% 100%;animation:shimmer 1.6s linear infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Loading spinner */
+.spinner{width:36px;height:36px;border-radius:50%;border:4px solid rgba(255,255,255,0.06);border-top-color:var(--primary);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sidebar collapse transition */
+.admin-side{transition:width var(--dur-medium) var(--easing)}
+
+/* Responsive utilities */
+@media (max-width: 840px){
+  .admin-wrap{grid-template-columns:1fr}
+  .site-header .search{display:none}
+}
+@media (max-width:520px){
+  .container{padding:0 12px}
+  .card{padding:var(--space-3)}
+}
+
+/* ==================== Accessibility & Contrast Helpers ==================== */
+.high-contrast{filter:contrast(1.06) saturate(1.05)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ==================== Admin-specific polish ==================== */
+.admin-header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3)}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.controls{display:flex;gap:8px}
+
+/* Tables: responsive card fallback */
+@media (max-width:720px){
+  table.t{display:block}
+  table.t thead{display:none}
+  table.t tbody tr{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02)}
+}
+
+/* Micro-interactions */
+.hover-fade{transition:opacity var(--dur-fast) var(--easing)} .hover-fade:hover{opacity:.95}
+.lift{transition:transform var(--dur-fast) var(--easing)} .lift:hover{transform:translateY(-6px)}
+
+/* Gradients utility */
+.grad-azure{background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+.grad-violet{background:linear-gradient(90deg,var(--accent),#7be3ff)}
+
+/* Toast types */
+.toast.success{background:linear-gradient(90deg,#34d399,#10b981)}
+.toast.error{background:linear-gradient(90deg,#ff6b6b,#ff8a8a)}
+
+/* Form: floating labels */
+.field{position:relative}
+.field label.floating{position:absolute;left:12px;top:12px;transition:transform .18s var(--easing),font-size .18s var(--easing);pointer-events:none;color:var(--muted)}
+.field input:focus + label.floating, .field input:not(:placeholder-shown) + label.floating{transform:translateY(-18px);font-size:12px;color:var(--primary)}
+
+/* ==================== Final polish & perf ==================== */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms!important;transition-duration:0.001ms!important}
+}
+
+/* small helpers for layout consistency */
+.max-w-sm{max-width:540px}
+.text-center{text-align:center}
+
+/* End of main.css */
+/*
+  main.css — Ultra-premium, futuristic design system
+  - Single-file production-ready CSS (mobile-first)
+  - CSS variables, fluid type, spacing scale, color system
+  - Dark / Light themes, glassmorphism, motion, accessibility
+  - Components: navbar, sidebar, cards, tables, forms, modals
+  - Admin dashboard + landing page building blocks
+  - Utilities + responsive breakpoints
+  - Includes animations, skeletons, and polished interactions
+*/
+
+/* ==================== Core Tokens / Design System ==================== */
+:root{
+  /* Color tokens (semantic) */
+  --bg: #0b0d0f; /* dark default base */
+  --surface: #0f1315; /* elevated surfaces */
+  --muted: #98a0a6;
+  --text: #e6eef3;
+  --primary: #4ea1ff; /* neon azure */
+  --primary-2: #6fc0ff;
+  --accent: #9b7bff; /* soft violet accent */
+  --success: #4ad38a;
+  --danger: #ff6b6b;
+  --glass: rgba(255,255,255,0.04);
+  --glass-2: rgba(255,255,255,0.02);
+
+  /* Neutral scale (for light theme swap) */
+  --n-100: #0b0d0f; --n-90:#0f1315; --n-80:#171a1e; --n-60:#1f2428;
+
+  /* Shadows & elevation */
+  --shadow-1: 0 4px 12px rgba(6,10,15,0.45);
+  --shadow-2: 0 10px 30px rgba(6,10,15,0.5);
+  --glow: 0 8px 30px rgba(78,161,255,0.14);
+
+  /* Radii */
+  --r-xs:6px; --r-sm:10px; --r-md:14px; --r-lg:18px;
+
+  /* Spacing scale (8px base) */
+  --space-1: 4px;  --space-2:8px;  --space-3:12px; --space-4:16px;
+  --space-5:20px; --space-6:28px; --space-7:36px; --space-8:48px;
+
+  /* Type scale (fluid) */
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  --text-xs: clamp(12px, 1.6vw, 13px);
+  --text-sm: clamp(13px, 1.8vw, 14px);
+  --text-md: clamp(15px, 2.2vw, 16px);
+  --text-lg: clamp(18px, 2.8vw, 20px);
+  --text-xl: clamp(22px, 3.2vw, 28px);
+
+  /* Motion */
+  --dur-fast: 140ms; --dur-medium: 260ms; --dur-slow: 420ms;
+  --easing: cubic-bezier(.2,.9,.3,1);
+
+  /* Breakpoints */
+  --bp-sm: 520px; --bp-md: 840px; --bp-lg: 1100px; --bp-xl: 1400px;
+
+  /* Accessibility focus ring */
+  --focus-ring: 0 0 0 4px rgba(78,161,255,0.14);
+}
+
+/* Light theme overrides */
+:root[data-theme="light"]{
+  --bg: #f7f9fb; --surface:#ffffff; --text:#0b1220; --muted:#556; --glass: rgba(12,18,28,0.03);
+  --shadow-1: 0 6px 18px rgba(15,23,30,0.06); --glow: 0 8px 28px rgba(111,192,255,0.08);
+}
+
+/* Global reset + performance hints */
+*{box-sizing:border-box}
+html,body{height:100%}
+html{background:var(--bg);color:var(--text);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+body{margin:0;line-height:1.45;font-size:16px;}
+a{color:var(--primary);text-decoration:none}
+a:hover{text-decoration:underline}
+
+/* Container utilities */
+.container{max-width:1200px;margin:0 auto;padding:0 var(--space-4)}
+
+/* ==================== Utility Classes ==================== */
+/* Spacing */
+.u-mb-1{margin-bottom:var(--space-1)} .u-mb-2{margin-bottom:var(--space-2)} .u-mb-3{margin-bottom:var(--space-3)}
+.u-mb-4{margin-bottom:var(--space-4)} .u-mb-5{margin-bottom:var(--space-5)}
+.u-p-3{padding:var(--space-3)} .u-p-4{padding:var(--space-4)}
+
+/* Layout helpers */
+.row{display:flex;gap:var(--space-4);align-items:center}
+.stack{display:flex;flex-direction:column;gap:var(--space-3)}
+.grow{flex:1}
+.center{display:flex;align-items:center;justify-content:center}
+
+/* Typography */
+.h1{font-size:var(--text-xl);font-weight:700;letter-spacing:-0.6px}
+.h2{font-size:var(--text-lg);font-weight:700}
+.h3{font-size:var(--text-md);font-weight:600}
+.muted{color:var(--muted)}
+
+/* Accessibility focus */
+:[tabindex],button,select,input,textarea{outline:none}
+button:focus, a:focus, [tabindex]:focus{box-shadow:var(--focus-ring);border-radius:8px}
+
+/* ==================== Core Components ==================== */
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:.6rem 1rem;border-radius:12px;border:none;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:var(--surface);font-weight:700;cursor:pointer;box-shadow:var(--glow);transition:transform var(--dur-fast) var(--easing),opacity var(--dur-fast) var(--easing)}
+.btn:hover{transform:translateY(-3px)}
+.btn:active{transform:translateY(-1px);opacity:.98}
+.btn.secondary{background:transparent;color:var(--text);border:1px solid rgba(255,255,255,0.06);box-shadow:none}
+.btn.ghost{background:transparent;color:var(--muted);box-shadow:none}
+.btn.danger{background:linear-gradient(90deg,var(--danger),#ff8787);color:#fff}
+.btn.block{display:block;width:100%}
+
+/* Icon button */
+.icon-btn{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--glass);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,0.02);cursor:pointer;transition:transform var(--dur-fast) var(--easing)}
+.icon-btn:hover{transform:translateY(-4px)}
+
+/* Cards */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:var(--r-sm);padding:var(--space-4);box-shadow:var(--shadow-1);border:1px solid rgba(255,255,255,0.03);transition:transform var(--dur-fast) var(--easing),box-shadow var(--dur-fast)}
+.card:hover{transform:translateY(-6px);box-shadow:var(--shadow-2)}
+.card.title{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
+
+/* Glass surface */
+.glass{background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,0.04);border-radius:12px}
+
+/* Navbar */
+.site-header{position:sticky;top:0;z-index:80;padding:12px 0;background:linear-gradient(180deg, rgba(0,0,0,0.2), transparent);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.02)}
+.site-header .nav{display:flex;align-items:center;gap:var(--space-4)}
+.brand{font-weight:800;font-size:18px;letter-spacing:-0.4px}
+.nav-links{display:flex;gap:12px;align-items:center}
+
+/* Sidebar (admin) */
+.admin-wrap{display:grid;grid-template-columns:260px 1fr;gap:var(--space-5);align-items:start}
+.admin-side{background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:var(--space-4);border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
+.admin-side a{display:block;padding:10px;border-radius:8px;color:var(--muted);text-decoration:none}
+.admin-side a.active{background:linear-gradient(90deg, rgba(78,161,255,0.08), rgba(155,123,255,0.04));color:var(--primary);font-weight:700}
+
+/* Sidebar collapse */
+.admin-side.collapsed{width:80px;overflow:hidden}
+
+/* Dashboard widgets */
+.widget{padding:var(--space-4);border-radius:12px;background:linear-gradient(180deg, rgba(12,18,28,0.06), rgba(12,18,28,0.02));border:1px solid rgba(255,255,255,0.02)}
+.widget .metric{font-size:var(--text-xl);font-weight:800;color:var(--primary)}
+.widget .label{font-size:var(--text-sm);color:var(--muted)}
+
+/* Tables */
+.t{width:100%;border-collapse:collapse;background:transparent}
+.t th, .t td{padding:.9rem 1rem;text-align:left;border-bottom:1px solid rgba(255,255,255,0.03)}
+.t th{font-weight:600;color:var(--muted);font-size:var(--text-sm);background:transparent}
+.t tr:hover td{background:linear-gradient(90deg, rgba(78,161,255,0.02), transparent)}
+.t .actions{display:flex;gap:8px}
+
+/* Forms */
+.form{background:transparent;padding:var(--space-4);border-radius:12px}
+.form label{display:block;margin-bottom:6px;font-weight:600}
+.input, textarea, select{width:100%;padding:.65rem .8rem;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);color:var(--text);transition:box-shadow var(--dur-fast),transform var(--dur-fast)}
+.input:focus, textarea:focus, select:focus{box-shadow:var(--focus-ring);border-color:var(--primary)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:var(--space-3)}
+
+/* Form helpers */
+.help{font-size:12px;color:var(--muted)}
+.error{color:var(--danger);font-size:13px}
+
+/* Modals */
+.modal-backdrop{position:fixed;inset:0;background:rgba(4,6,8,0.6);display:flex;align-items:center;justify-content:center;z-index:999}
+.modal{width:min(860px,95%);background:var(--surface);padding:var(--space-5);border-radius:16px;box-shadow:var(--shadow-2);border:1px solid rgba(255,255,255,0.04)}
+.modal .modal-head{display:flex;align-items:center;justify-content:space-between}
+
+/* Notifications / toast */
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:28px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg,var(--primary),var(--primary-2));color:#fff;box-shadow:var(--shadow-2);z-index:1000}
+
+/* Charts container */
+.chart-card{padding:var(--space-4);border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.03)}
+.chart-card .chart-placeholder{height:320px;display:flex;align-items:center;justify-content:center;color:var(--muted)}
+
+/* Auth pages */
+.auth-wrap{max-width:540px;margin:40px auto;padding:var(--space-5);background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+
+/* Empty states */
+.empty{padding:var(--space-6);border-radius:12px;text-align:center;color:var(--muted)}
+.empty .kicker{font-size:var(--text-sm);color:var(--muted)}
+.empty h3{font-size:var(--text-lg);margin-top:8px}
+
+/* Skeleton loaders */
+.skeleton{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.04), rgba(255,255,255,0.02));background-size:200% 100%;animation:shimmer 1.6s linear infinite;border-radius:8px}
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+
+/* Loading spinner */
+.spinner{width:36px;height:36px;border-radius:50%;border:4px solid rgba(255,255,255,0.06);border-top-color:var(--primary);animation:spin 1s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+/* Sidebar collapse transition */
+.admin-side{transition:width var(--dur-medium) var(--easing)}
+
+/* Responsive utilities */
+@media (max-width: 840px){
+  .admin-wrap{grid-template-columns:1fr}
+  .site-header .search{display:none}
+}
+@media (max-width:520px){
+  .container{padding:0 12px}
+  .card{padding:var(--space-3)}
+}
+
+/* ==================== Accessibility & Contrast Helpers ==================== */
+.high-contrast{filter:contrast(1.06) saturate(1.05)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ==================== Admin-specific polish ==================== */
+.admin-header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4);padding:var(--space-3)}
+.breadcrumb{font-size:13px;color:var(--muted)}
+.controls{display:flex;gap:8px}
+
+/* Tables: responsive card fallback */
+@media (max-width:720px){
+  table.t{display:block}
+  table.t thead{display:none}
+  table.t tbody tr{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:12px;padding:12px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);border:1px solid rgba(255,255,255,0.02)}
+}
+
+/* Micro-interactions */
+.hover-fade{transition:opacity var(--dur-fast) var(--easing)} .hover-fade:hover{opacity:.95}
+.lift{transition:transform var(--dur-fast) var(--easing)} .lift:hover{transform:translateY(-6px)}
+
+/* Gradients utility */
+.grad-azure{background:linear-gradient(90deg,var(--primary),var(--primary-2))}
+.grad-violet{background:linear-gradient(90deg,var(--accent),#7be3ff)}
+
+/* Toast types */
+.toast.success{background:linear-gradient(90deg,#34d399,#10b981)}
+.toast.error{background:linear-gradient(90deg,#ff6b6b,#ff8a8a)}
+
+/* Form: floating labels */
+.field{position:relative}
+.field label.floating{position:absolute;left:12px;top:12px;transition:transform .18s var(--easing),font-size .18s var(--easing);pointer-events:none;color:var(--muted)}
+.field input:focus + label.floating, .field input:not(:placeholder-shown) + label.floating{transform:translateY(-18px);font-size:12px;color:var(--primary)}
+
+/* ==================== Final polish & perf ==================== */
+@media (prefers-reduced-motion: reduce){
+  *{animation-duration:0.001ms!important;transition-duration:0.001ms!important}
+}
+
+/* small helpers for layout consistency */
+.max-w-sm{max-width:540px}
+.text-center{text-align:center}
+
+/* End of main.css */

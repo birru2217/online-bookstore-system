@@ -1,0 +1,12 @@
+# Pretty URLs + protect sensitive files
+Options -Indexes
+
+<FilesMatch "\.(sql|md|log)$">
+  Require all denied
+</FilesMatch>
+
+# Optional: hide .php from URLs (uncomment after testing)
+# RewriteEngine On
+# RewriteCond %{REQUEST_FILENAME} !-d
+# RewriteCond %{REQUEST_FILENAME}\.php -f
+# RewriteRule ^(.*)$ $1.php [L]
